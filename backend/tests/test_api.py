@@ -167,6 +167,15 @@ def test_tool_usage_api(client: TestClient):
     assert any(item["period"] == "2026-10" for item in records)
 
 
+def test_openapi_docs_use_local_assets(client: TestClient):
+    docs = client.get("/api/docs")
+    assert docs.status_code == 200
+    assert "/api/swagger-ui/swagger-ui-bundle.js" in docs.text
+    assert "/api/swagger-ui-init.js" in docs.text
+    assert client.get("/api/swagger-ui/swagger-ui-bundle.js").status_code == 200
+    assert "/api/openapi.json" in client.get("/api/swagger-ui-init.js").text
+
+
 def test_tool_usage_is_seeded_independently_for_existing_databases():
     engine = create_engine("sqlite://", poolclass=StaticPool)
     SQLModel.metadata.create_all(engine)

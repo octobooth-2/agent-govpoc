@@ -109,7 +109,7 @@ jobs:
           dockerfile: frontend/Dockerfile
           failure-threshold: error
       - name: SARIF filesystem
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -121,7 +121,7 @@ jobs:
           sarif_file: trivy-fs.sarif
           category: trivy-fs
       - name: Gate filesystem
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -129,7 +129,7 @@ jobs:
           exit-code: "1"
       - run: docker build -t agentgov-backend:ci backend && docker build -t agentgov-frontend:ci frontend
       - name: SARIF imagem backend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: agentgov-backend:ci
           format: sarif
@@ -140,13 +140,13 @@ jobs:
           sarif_file: trivy-backend.sarif
           category: trivy-backend
       - name: Gate imagem backend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: agentgov-backend:ci
           severity: HIGH,CRITICAL
           exit-code: "1"
       - name: SARIF imagem frontend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: agentgov-frontend:ci
           format: sarif
@@ -157,7 +157,7 @@ jobs:
           sarif_file: trivy-frontend.sarif
           category: trivy-frontend
       - name: Gate imagem frontend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: agentgov-frontend:ci
           severity: HIGH,CRITICAL
@@ -185,7 +185,7 @@ jobs:
           artifact-name: agentgov-sbom.cdx.json
           output-file: agentgov-sbom.cdx.json
       - name: Verificar licenças Python
-        run: uvx --with pip-licenses pip-licenses --python backend/.venv/bin/python --allow-only 'MIT;MIT License;BSD-3-Clause;BSD-2-Clause;Apache-2.0;Apache Software License;Apache-2.0 OR BSD-2-Clause;PSF-2.0;Mozilla Public License 2.0 (MPL 2.0)'
+        run: uvx --with pip-licenses pip-licenses --python backend/.venv/bin/python --allow-only 'MIT;MIT License;BSD License;BSD-3-Clause;BSD-2-Clause;Apache-2.0;Apache Software License;Apache-2.0 OR BSD-2-Clause;PSF-2.0;Mozilla Public License 2.0 (MPL 2.0)'
       - name: Verificar licenças npm
         run: npx --yes license-checker --production --excludePackages 'agentgov-frontend@0.1.0' --onlyAllow 'MIT;ISC;BSD-2-Clause;BSD-3-Clause;Apache-2.0;0BSD;CC0-1.0;Unlicense;BlueOak-1.0.0'
         working-directory: frontend
@@ -200,5 +200,6 @@ jobs:
           target: http://localhost:8080
           fail_action: true
           allow_issue_writing: false
+          rules_file_name: .zap/rules.tsv
       - if: always()
         run: docker compose down

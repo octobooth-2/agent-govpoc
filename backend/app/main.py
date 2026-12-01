@@ -4,7 +4,10 @@ from urllib.parse import unquote
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Path, Response, status
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, select
+from swagger_ui_bundle import swagger_ui_path  # type: ignore[import-untyped]
 
 from app.database import engine, get_session, init_db
 from app.models import (
@@ -41,10 +44,29 @@ app = FastAPI(
     title="AgentGov API",
     version="0.1.0",
     lifespan=lifespan,
-    docs_url="/api/docs",
+    docs_url=None,
     openapi_url="/api/openapi.json",
 )
+app.mount("/api/swagger-ui", StaticFiles(directory=swagger_ui_path), name="swagger-ui")
 DB = Annotated[Session, Depends(get_session)]
+
+
+@app.get("/api/docs", include_in_schema=False, response_class=HTMLResponse)
+def docs() -> str:
+    return """<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>AgentGov API - Swagger UI</title>
+<link rel="stylesheet" href="/api/swagger-ui/swagger-ui.css"></head>
+<body><div id="swagger-ui"></div>
+<script src="/api/swagger-ui/swagger-ui-bundle.js"></script>
+<script src="/api/swagger-ui-init.js"></script></body></html>"""
+
+
+@app.get("/api/swagger-ui-init.js", include_in_schema=False)
+def docs_init() -> Response:
+    return Response(
+        "window.ui = SwaggerUIBundle({url: '/api/openapi.json', dom_id: '#swagger-ui'});",
+        media_type="application/javascript",
+    )
 
 
 class Identity:
