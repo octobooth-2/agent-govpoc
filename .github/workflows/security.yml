@@ -109,8 +109,9 @@ jobs:
           dockerfile: frontend/Dockerfile
           failure-threshold: error
       - name: SARIF filesystem
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           scan-type: fs
           scan-ref: .
           format: sarif
@@ -121,16 +122,18 @@ jobs:
           sarif_file: trivy-fs.sarif
           category: trivy-fs
       - name: Gate filesystem
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           scan-type: fs
           scan-ref: .
           severity: HIGH,CRITICAL
           exit-code: "1"
       - run: docker build -t agentgov-backend:ci backend && docker build -t agentgov-frontend:ci frontend
       - name: SARIF imagem backend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-backend:ci
           format: sarif
           output: trivy-backend.sarif
@@ -140,14 +143,16 @@ jobs:
           sarif_file: trivy-backend.sarif
           category: trivy-backend
       - name: Gate imagem backend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-backend:ci
           severity: HIGH,CRITICAL
           exit-code: "1"
       - name: SARIF imagem frontend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-frontend:ci
           format: sarif
           output: trivy-frontend.sarif
@@ -157,8 +162,9 @@ jobs:
           sarif_file: trivy-frontend.sarif
           category: trivy-frontend
       - name: Gate imagem frontend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-frontend:ci
           severity: HIGH,CRITICAL
           exit-code: "1"
