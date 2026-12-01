@@ -111,6 +111,7 @@ jobs:
       - name: SARIF filesystem
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           scan-type: fs
           scan-ref: .
           format: sarif
@@ -123,6 +124,7 @@ jobs:
       - name: Gate filesystem
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           scan-type: fs
           scan-ref: .
           severity: HIGH,CRITICAL
@@ -131,6 +133,7 @@ jobs:
       - name: SARIF imagem backend
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-backend:ci
           format: sarif
           output: trivy-backend.sarif
@@ -142,12 +145,14 @@ jobs:
       - name: Gate imagem backend
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-backend:ci
           severity: HIGH,CRITICAL
           exit-code: "1"
       - name: SARIF imagem frontend
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-frontend:ci
           format: sarif
           output: trivy-frontend.sarif
@@ -159,6 +164,7 @@ jobs:
       - name: Gate imagem frontend
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.71.1
           image-ref: agentgov-frontend:ci
           severity: HIGH,CRITICAL
           exit-code: "1"
