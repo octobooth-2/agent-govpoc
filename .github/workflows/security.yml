@@ -206,6 +206,6 @@ jobs:
           target: http://localhost:8080
           fail_action: true
           allow_issue_writing: false
-          rules_file_name: .zap/rules.tsv
+          cmd_options: -c .zap/rules.tsv
       - if: always()
         run: docker compose down

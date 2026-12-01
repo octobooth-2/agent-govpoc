@@ -142,7 +142,7 @@ e bloqueia high/critical no filesystem e nas imagens; Hadolint bloqueia erros. O
 como artefato e há verificação de licenças. A disponibilidade de SARIF e revisão de dependências
 depende das permissões e recursos do GitHub; falhas de infraestrutura não são ignoradas.
 O ZAP classifica a detecção de aplicação SPA como informativa, sem desabilitar as regras de
-vulnerabilidade.
+vulnerabilidade; o alerta informativo sobre cache é esperado para o conteúdo público da POC.
 O CodeQL default setup não deve ser habilitado junto ao workflow avançado.
 
 Dependabot cobre pip, npm, GitHub Actions e as duas imagens Docker. Consulte `SECURITY.md`
